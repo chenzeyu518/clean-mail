@@ -1,4 +1,5 @@
-// Runs the real IMAP client against a fake server on 127.0.0.1:993.
+// Runs the real IMAP client against a fake server on an ephemeral port
+// (993 is privileged and CI runners may refuse to bind it).
 // Needs a self-signed cert: see test/run.sh. Client skips verify only here
 // via NODE_TLS_REJECT_UNAUTHORIZED=0 set by run.sh.
 import tls from 'node:tls';
@@ -57,9 +58,9 @@ const server = tls.createServer(
     });
   });
 
-await new Promise(r => server.listen(993, '127.0.0.1', r));
+await new Promise(r => server.listen(0, '127.0.0.1', r));
 try {
-  const box = await openMailbox({ provider: 'netease', host: '127.0.0.1', email: 'a@163.com', authCode: 'test-code' });
+  const box = await openMailbox({ provider: 'netease', host: '127.0.0.1', email: 'a@163.com', authCode: 'test-code', port: server.address().port });
   const list = await listMessages(box, {});
   assert.equal(list.total, 1);
   assert.equal(list.messages[0].uid, '42');

@@ -88,10 +88,10 @@ async function command(conn, cmd) {
   }
 }
 
-export async function openMailbox({ provider, host, email, authCode }) {
+export async function openMailbox({ provider, host, email, authCode, port = 993 }) {
   const h = imapHost(provider, host);
   if (!h) throw new Error('未知邮箱服务商');
-  const sock = tls.connect(993, h, { servername: h });
+  const sock = tls.connect(port, h, { servername: h });
   sock.setTimeout(20000, () => sock.destroy(new Error('连接超时')));
   const conn = new Conn(sock);
   await conn.readLine(); // greeting

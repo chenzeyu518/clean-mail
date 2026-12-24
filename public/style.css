@@ -1,0 +1,32 @@
+:root{--bg:#fff;--ink:#1c1c1e;--sub:#3a3a3c;--mut:#8e8e93;--line:#e5e5ea;--line2:#f0f0f2;--btn:#f5f5f7;--sel:#eef4ff;--acc:#007aff;--warn:#b25e00;--bad:#c81e1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111113;--ink:#f2f2f7;--sub:#c7c7cc;--mut:#98989f;--line:#2c2c2e;--line2:#1f1f21;--btn:#1c1c1e;--sel:#1d2b45;--acc:#0a84ff;--warn:#ffb340;--bad:#ff6961}}
+:root[data-theme=dark]{--bg:#111113;--ink:#f2f2f7;--sub:#c7c7cc;--mut:#98989f;--line:#2c2c2e;--line2:#1f1f21;--btn:#1c1c1e;--sel:#1d2b45;--acc:#0a84ff;--warn:#ffb340;--bad:#ff6961}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);flex-wrap:wrap}
+header strong{font-size:17px}header input{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--ink);cursor:pointer}
+main{display:grid;grid-template-columns:200px 350px 1fr;min-height:calc(100vh - 53px)}
+nav{border-right:1px solid var(--line);padding:10px}nav button{display:block;width:100%;text-align:left;margin-bottom:6px;background:none;border:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav button.on{background:var(--sel);font-weight:600}nav .dot{color:var(--acc)}
+#listPane{border-right:1px solid var(--line);overflow:auto}
+#status{padding:8px 12px;color:var(--mut);font-size:13px}
+#messages{list-style:none;margin:0;padding:0}
+#messages li{padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer}
+#messages li:hover{background:var(--btn)}#messages .from{font-weight:600}
+#messages .unread .from::before{content:"● ";color:var(--acc);font-size:10px}
+#messages .subj{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#messages .date{color:var(--mut);font-size:12px}
+#messages .acct{color:var(--mut);font-size:12px}
+.badge{font-size:11px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);margin-left:6px;vertical-align:1px}
+.badge.关注{color:var(--warn);border-color:var(--warn)}
+.badge.可疑{color:var(--bad);border-color:var(--bad)}
+.rowbtns{float:right}.rowbtns button{border:none;background:none;padding:2px 4px;font-size:14px;color:var(--mut)}
+.rowbtns button.on{color:#e6a700}
+#reader{padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#reader h2{margin:0 0 6px}#reader .meta{color:var(--mut);margin-bottom:14px;white-space:normal}
+#reader .risk{white-space:normal;border:1px solid var(--warn);border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:13px}
+.empty{color:var(--mut)}
+dialog{border:none;border-radius:14px;padding:20px;width:min(420px,92vw);background:var(--bg);color:var(--ink)}
+dialog label{display:block;margin:10px 0}dialog input,dialog select,dialog textarea{width:100%;padding:8px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.hint{color:var(--mut);font-size:13px}menu{display:flex;justify-content:flex-end;gap:8px;padding:0}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{display:flex;overflow:auto;border-right:none;border-bottom:1px solid var(--line)}nav button{width:auto;white-space:nowrap}#listPane{border-right:none}#reader{border-top:1px solid var(--line)}}

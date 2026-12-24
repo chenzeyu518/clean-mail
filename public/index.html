@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>清邮 Clean Mail</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>清邮</strong>
+  <input id="search" type="search" placeholder="搜索：from:张三 is:unread 报价">
+  <button id="readAll" title="把当前视图的未读标为已读">全部已读</button>
+  <button id="themeBtn" title="跟随系统 / 浅色 / 深色">主题</button>
+  <button id="addAccount">＋账号</button>
+  <button id="composeBtn">写信</button>
+</header>
+<main>
+  <nav id="accounts"></nav>
+  <section id="listPane">
+    <div id="status">演示数据。点「＋账号」接真实邮箱。</div>
+    <ul id="messages"></ul>
+  </section>
+  <article id="reader"><p class="empty">选一封邮件看。</p></article>
+</main>
+
+<dialog id="accountDlg">
+  <form method="dialog" id="accountForm">
+    <h2>添加账号</h2>
+    <label>邮箱地址<input id="email" type="email" required autocomplete="username" placeholder="you@163.com"></label>
+    <label>邮箱类型
+      <select id="provider">
+        <option value="netease">网易 163</option>
+        <option value="netease126">网易 126</option>
+        <option value="yeah">网易 yeah.net</option>
+        <option value="qq">腾讯 QQ</option>
+        <option value="foxmail">Foxmail</option>
+        <option value="gmail">Gmail（应用专用密码）</option>
+        <option value="outlook">Outlook（企业/学校）</option>
+        <option value="yahoo">Yahoo</option>
+        <option value="icloud">iCloud</option>
+        <option value="mail139">139 邮箱</option>
+        <option value="aliyun">阿里云企业邮</option>
+        <option value="aliyunPersonal">阿里云个人邮（@aliyun.com）</option>
+      </select>
+    </label>
+    <p class="hint" id="detectHint">填地址会自动认服务商，认错了手动改上面。</p>
+    <label>授权码（不是登录密码）<input id="authCode" type="password" required autocomplete="off"></label>
+    <p class="hint">授权码只在本次会话内存里用，不存手机、不存服务器硬盘。网易/QQ 在邮箱设置里开 IMAP 后生成。</p>
+    <p class="hint" id="gmailHint"></p>
+    <menu><button value="cancel" formnovalidate>取消</button><button id="connectBtn" value="default">连接</button></menu>
+  </form>
+</dialog>
+
+<dialog id="composeDlg">
+  <form method="dialog" id="composeForm">
+    <h2>写信</h2>
+    <label>发件账号<select id="fromAccount"></select></label>
+    <label>收件人<input id="to" type="email" required></label>
+    <label>主题<input id="subject"></label>
+    <label>正文<textarea id="text" rows="8"></textarea></label>
+    <label>附件<input id="files" type="file" multiple></label>
+    <p class="hint" id="outboxHint"></p>
+    <menu><button value="cancel" formnovalidate>取消</button><button id="sendBtn" value="default">发送</button></menu>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="risk.js"></script>
+<script src="search.js"></script>
+<script src="vault.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

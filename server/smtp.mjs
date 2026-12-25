@@ -3,7 +3,7 @@ import tls from 'node:tls';
 
 const HOSTS = {
   netease: 'smtp.163.com', netease126: 'smtp.126.com', yeah: 'smtp.yeah.net',
-  qq: 'smtp.qq.com', foxmail: 'smtp.qq.com', gmail: 'smtp.gmail.com',
+  qq: 'smtp.qq.com', foxmail: 'smtp.qq.com', exmail: 'smtp.exmail.qq.com', gmail: 'smtp.gmail.com',
   outlook: 'smtp.office365.com', yahoo: 'smtp.mail.yahoo.com',
   icloud: 'smtp.mail.me.com', mail139: 'smtp.139.com', aliyun: 'smtp.qiye.aliyun.com', aliyunPersonal: 'smtp.aliyun.com',
 };

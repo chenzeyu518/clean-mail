@@ -128,7 +128,7 @@ async function fetchAccount(email, filter) {
   const s = sessions.get(email);
   const data = await api('/api/messages?limit=30' +
     (filter.text ? '&q=' + encodeURIComponent(filter.text) : ''), {}, s.token);
-  const list = data.messages.map(m => ({ ...m, account: email, uidValidity: data.uidValidity }));
+  const list = (data.messages||[]).map(m => ({ ...m, account: email, uidValidity: data.uidValidity }));
   CleanVault.saveCache(email, list).catch(() => {});
   return { list, total: data.total };
 }

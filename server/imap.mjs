@@ -10,6 +10,7 @@ const HOSTS = {
   yeah: 'imap.yeah.net',
   qq: 'imap.qq.com',
   foxmail: 'imap.qq.com',
+  exmail: 'imap.exmail.qq.com',
   gmail: 'imap.gmail.com',
   outlook: 'outlook.office365.com',
   yahoo: 'imap.mail.yahoo.com',
